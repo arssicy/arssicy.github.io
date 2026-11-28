@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#16161a"><meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Mi Equipo · Fichaje y horas del personal</title>
+<style>:root{--bg:#f5f3ef;--card:#fff;--ink:#1d1d1f;--mut:#7a766f;--line:#e7e3dc;--ok:#2e8b57;--okbg:#e3f3ea;--warn:#c47a12;--warnbg:#fdf0dc;--bad:#c23b3b;--badbg:#fbe3e3;--dark:#16161a}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:15px;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+.top{background:var(--dark);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 18px 16px;position:sticky;top:0;z-index:5}
+.top .biz{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc3);font-weight:700}
+.top h1{font-size:22px;font-weight:800;margin-top:2px}
+.demo-tag{background:var(--acc);color:#fff;font-size:10px;padding:2px 7px;border-radius:999px;margin-left:6px;vertical-align:middle;letter-spacing:.08em}
+.wrap{max-width:600px;margin:0 auto;padding:14px 14px 70px}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:6}
+.nav button{flex:1;border:0;background:none;padding:6px 0;font-size:11px;font-weight:700;color:var(--mut);display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nav button b{font-size:20px;line-height:1}
+.nav button.on{color:var(--acc)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:10px}
+.t{display:flex;gap:12px;align-items:flex-start}
+.t .h{font-weight:800;font-size:17px;min-width:52px}.t .h small{display:block;font-size:11px;color:var(--mut);font-weight:600}
+.t .i{flex:1;min-width:0}.t .i b{font-size:16px}.t .i p{color:var(--mut);font-size:13.5px;margin-top:2px}
+.t .amt{text-align:right;font-weight:800;font-size:17px;white-space:nowrap}.t .amt small{display:block;font-size:11px;color:var(--mut);font-weight:700}
+.neg{color:var(--bad)}.pos{color:var(--ok)}
+.pill{display:inline-block;font-size:11px;font-weight:800;padding:3px 8px;border-radius:999px;margin-top:6px;margin-right:4px}
+.p-ok{background:var(--okbg);color:var(--ok)}.p-warn{background:var(--warnbg);color:var(--warn)}.p-bad{background:var(--badbg);color:var(--bad)}.p-acc{background:var(--acc2);color:var(--acc)}.p-mut{background:#eeeae4;color:#6b665e}.p-blue{background:#e4ecfb;color:#3559b5}
+.acts{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.acts button{border:1px solid var(--line);background:var(--bg);border-radius:10px;padding:8px 10px;font-size:13px;font-weight:700;cursor:pointer}
+.acts .wa{background:#25d366;border-color:#25d366;color:#fff}.acts .pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.fab{position:fixed;right:18px;bottom:calc(84px + env(safe-area-inset-bottom));min-width:58px;height:58px;padding:0 20px;border-radius:999px;background:var(--acc);color:#fff;border:0;font-size:17px;font-weight:800;box-shadow:0 10px 25px rgba(0,0,0,.28);cursor:pointer;z-index:7}
+.fab.plus{font-size:30px;padding:0}
+.empty{text-align:center;color:var(--mut);padding:36px 10px}.empty>b:first-child{display:block;font-size:40px;margin-bottom:8px}
+h2{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:18px 2px 8px;font-weight:800}
+h2.grp{color:var(--ink);font-size:13px}h2.late{color:var(--bad)}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.stat small{color:var(--mut);font-size:12px;font-weight:700}.stat b{display:block;font-size:22px;margin-top:4px}.stat p{color:var(--mut);font-size:12px;margin-top:2px}
+.stat.big{grid-column:1/3;background:var(--dark);color:#fff;border:0}.stat.big small{color:var(--acc3)}.stat.big b{font-size:30px}.stat.big p{color:#cfcac2}
+.row{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.row span{color:var(--mut)}
+.seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px;gap:4px;margin-bottom:12px}
+.seg button{flex:1;border:0;background:none;padding:8px 4px;border-radius:9px;font-weight:700;color:var(--mut);cursor:pointer;font-size:14px}
+.seg button.on{background:var(--acc2);color:var(--acc)}
+.search{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#fff;margin-bottom:10px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:none;align-items:flex-end;z-index:20}.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:600px;margin:0 auto;border-radius:22px 22px 0 0;padding:18px 18px calc(18px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+.sheet h3{font-size:19px;margin-bottom:12px}
+label.f{display:block;font-size:12px;font-weight:800;color:var(--mut);margin:12px 0 5px;text-transform:uppercase;letter-spacing:.06em}
+.inp{width:100%;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--bg)}
+.inp.big{font-size:24px;font-weight:800;padding:14px}
+.two{display:flex;gap:10px}.two>div{flex:1;min-width:0}
+.btn{width:100%;border:0;border-radius:14px;padding:15px;font-weight:800;font-size:16px;margin-top:16px;cursor:pointer;background:var(--acc);color:#fff}
+.btn.sec{background:var(--bg);color:var(--ink);border:1px solid var(--line);margin-top:8px}.btn.wa{background:#25d366}.btn.okb{background:var(--ok)}.btn.del{background:none;color:var(--bad);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chips button{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:8px 12px;font-size:13px;font-weight:700;cursor:pointer}
+.chips button.on{background:var(--acc);border-color:var(--acc);color:#fff}.chips button.add{border-style:dashed;color:var(--acc)}
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-90px);background:var(--dark);color:#fff;padding:12px 18px;border-radius:999px;font-weight:700;z-index:60;transition:.25s;white-space:nowrap}.toast.show{transform:translate(-50%,0)}
+.hint{font-size:13px;color:var(--mut);line-height:1.45;margin-top:6px}.hint.warn{color:var(--bad);font-weight:700}
+.hide{display:none!important}
+.bar{height:8px;background:var(--bg);border-radius:8px;overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:var(--acc)}.bar i.over{background:var(--bad)}
+.welcome{background:var(--dark);color:#fff;border-radius:20px;padding:22px;margin-bottom:12px}.welcome h3{font-size:22px;margin-bottom:6px}.welcome p{color:#d8d4cc;line-height:1.5}
+.sum{background:var(--dark);color:#fff;border-radius:18px;padding:16px 18px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:flex-end;gap:10px}
+.sum small{color:var(--acc3);font-size:11px;letter-spacing:.12em;font-weight:800;text-transform:uppercase}.sum b{display:block;font-size:28px;margin-top:2px}.sum p{color:#cfcac2;font-size:13px;text-align:right}
+.mv{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid var(--line);align-items:flex-start}.mv:last-child{border:0}
+.mv .d{flex:1;min-width:0}.mv .d b{font-size:14.5px}.mv .d p{color:var(--mut);font-size:12.5px;margin-top:2px}
+.mv .m{text-align:right;font-weight:800;white-space:nowrap}.mv .m small{display:block;color:var(--mut);font-weight:600;font-size:11.5px}
+.lnk{border:0;background:none;color:var(--acc);font-weight:700;font-size:12.5px;cursor:pointer;padding:2px 0}
+.tot{background:var(--dark);color:#fff;border-radius:16px;padding:14px 16px;margin-top:14px}.tot .row{border-color:#2c2c31}.tot .row span{color:#bdb8b0}.tot .row.g b{font-size:22px}
+.chk{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}.chk:last-child{border:0}
+.chk i{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff}
+.chk.on i{background:var(--ok);border-color:var(--ok)}.chk .d{flex:1;min-width:0}.chk .d small{display:block;color:var(--mut);font-size:12px}
+.kpad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpad button{height:64px;border-radius:16px;border:1px solid var(--line);background:#fff;font-size:24px;font-weight:800;cursor:pointer}
+.pin{display:flex;justify-content:center;gap:14px;margin:16px 0}.pin i{width:16px;height:16px;border-radius:50%;border:2px solid var(--mut)}.pin i.on{background:var(--acc);border-color:var(--acc)}
+.print{position:fixed;inset:0;background:#e9e6e0;z-index:40;overflow:auto;display:none}.print.show{display:block}
+.ptools{position:sticky;top:0;background:var(--dark);padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:8px;z-index:2}
+.ptools button{flex:1;border:0;border-radius:12px;padding:12px 8px;font-weight:800;font-size:14px;cursor:pointer;background:#2c2c31;color:#fff}.ptools .p{background:var(--acc)}.ptools .w{background:#25d366}
+.paper{background:#fff;max-width:760px;margin:14px auto 40px;padding:30px 26px;box-shadow:0 6px 30px rgba(0,0,0,.12);font-size:13.5px}
+.paper h1{font-size:22px}.paper .hd{display:flex;justify-content:space-between;gap:16px;border-bottom:3px solid var(--acc);padding-bottom:14px;margin-bottom:14px}
+.paper table{width:100%;border-collapse:collapse;margin-top:10px}.paper th{text-align:left;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:#777;border-bottom:1px solid #ddd;padding:6px 4px}.paper td{padding:7px 4px;border-bottom:1px solid #eee}.paper .r{text-align:right}
+.paper .box{background:#f5f3ef;border-radius:10px;padding:10px 12px;margin:8px 0}.paper .sm{font-size:11px;color:#555;line-height:1.5;white-space:pre-line;margin-top:14px}
+.paper .firma{display:flex;justify-content:space-between;margin-top:40px;gap:30px}.paper .firma div{flex:1;border-top:1px solid #999;padding-top:6px;text-align:center;font-size:11px;color:#777}
+@media print{body{padding:0;background:#fff}body>*:not(.print.show){display:none!important}.print{position:static;display:block!important;background:#fff}.ptools{display:none}.paper{box-shadow:none;margin:0;max-width:none;padding:0}@page{size:A4;margin:14mm}}
+
+:root{--acc:#4d7c0f;--acc2:#e6f2d5;--acc3:#b7dd85}
+.clock{text-align:center;padding:18px 0 6px}.clock b{font-size:56px;font-weight:800;letter-spacing:-1px;display:block;line-height:1}.clock span{color:var(--mut);text-transform:capitalize}
+.done{text-align:center;padding:26px 10px}.done b{font-size:26px;display:block;margin:8px 0}.done .big{font-size:60px}
+.dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ok);margin-right:6px}
+</style></head><body>
+<script>/* Arssi Apps core */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+const money=n=>(n<0?'-':'')+'$ '+Math.round(Math.abs(n||0)).toLocaleString('es-AR');
+const iso=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const parse=s=>{const[a,b,c]=String(s).split('-').map(Number);return new Date(a,(b||1)-1,c||1)};
+const today=()=>iso(new Date());
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+ +n);return iso(d)};
+const addMonths=(ym,n)=>{const[a,b]=ym.split('-').map(Number);const d=new Date(a,b-1+n,1);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')};
+const daysTo=s=>Math.round((parse(s)-parse(today()))/864e5);
+const shortDay=s=>parse(s).toLocaleDateString('es-AR',{day:'numeric',month:'short'});
+const wDay=s=>parse(s).toLocaleDateString('es-AR',{weekday:'short',day:'numeric',month:'short'});
+const longDay=s=>parse(s).toLocaleDateString('es-AR',{weekday:'long',day:'numeric',month:'long'});
+const monthName=ym=>{const s=parse(ym+'-01').toLocaleDateString('es-AR',{month:'long',year:'numeric'});return s[0].toUpperCase()+s.slice(1)};
+const dd=s=>{const[,m,d]=s.split('-');return d+'/'+m};
+const num=v=>{v=String(v??'').replace(/\s|\$/g,'');if(/,/.test(v))v=v.replace(/\./g,'').replace(',','.');else v=v.replace(/\.(?=\d{3}(\D|$))/g,'');return parseFloat(v)||0};
+function calc(s){s=String(s||'').replace(/\s|\$/g,'').replace(/x/gi,'*');if(!s)return 0;s=s.replace(/\.(?=\d{3}(\D|$))/g,'').replace(/,/g,'.');if(!/^[+\-]?[0-9.]+([+\-*][0-9.]+)*$/.test(s))return NaN;let t=0;s.split(/(?=[+-])/).forEach(x=>{let g=1;if(x[0]=='-'){g=-1;x=x.slice(1)}else if(x[0]=='+')x=x.slice(1);t+=g*x.split('*').reduce((a,b)=>a*(parseFloat(b)||0),1)});return Math.round(t*100)/100}
+const hm=m=>{m=Math.round(m);return Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m'};
+function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._);t._=setTimeout(()=>t.classList.remove('show'),1900)}
+function phone(t){let d=String(t||'').replace(/\D/g,'');if(!d)return'';if(d.startsWith('0'))d=d.slice(1);if(d.startsWith('15'))d=d.slice(2);if(!d.startsWith('54'))d='549'+d;else if(!d.startsWith('549'))d='549'+d.slice(2);return d}
+function wa(t,text){if(t===null){window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank');return}if(!t){toast('Cargá el WhatsApp primero');return}window.open('https://wa.me/'+phone(t)+'?text='+encodeURIComponent(text),'_blank')}
+const clone=o=>JSON.parse(JSON.stringify(o));
+const sum=(a,f)=>a.reduce((x,y)=>x+(f?f(y):y),0);
+const MED=['Efectivo','Transferencia','Mercado Pago','Tarjeta'];
+let db;const A={st:{}};
+function load(){try{db=JSON.parse(localStorage.getItem(A.key))}catch(e){db=null}if(!db)db=A.demo&&A.cfg.seed?A.cfg.seed():clone(A.cfg.def);for(const k in A.cfg.def)if(db[k]===undefined)db[k]=clone(A.cfg.def[k]);if(A.demo)db.seen=true}
+function save(){try{localStorage.setItem(A.key,JSON.stringify(db))}catch(e){toast('No se pudo guardar en este navegador')}}
+function openSheet(h){$('#sheet').innerHTML=h;$('#modal').classList.add('show');$('#sheet').scrollTop=0}
+function close(){$('#modal').classList.remove('show')}
+function seg(name,opts){const v=A.st[name];return `<div class="seg">${opts.map(([k,l])=>`<button data-seg="${name}" data-val="${k}" class="${k==v?'on':''}">${l}</button>`).join('')}</div>`}
+function chipsSel(id,opts,cur){return `<div class="chips" id="${id}">${opts.map(o=>{const[k,l]=Array.isArray(o)?o:[o,o];return `<button type="button" data-c="${esc(k)}" class="${k==cur?'on':''}">${esc(l)}</button>`}).join('')}</div>`}
+function chipVal(id){const b=$('#'+id+' .on');return b?b.dataset.c:''}
+function bindChips(id,cb){const el=$('#'+id);if(!el)return;el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;el.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b));cb&&cb(b.dataset.c)})}
+function bindCalc(inp,out,extra){const f=()=>{const raw=$(inp).value;const v=calc(raw);$(out).textContent=isNaN(v)?'Revisá el monto':(/[+*x]/i.test(raw)?'= '+money(v):'');extra&&extra(v)};$(inp).addEventListener('input',f);f()}
+function bars(rows,fmt){const mx=Math.max(1,...rows.map(r=>r[1]));return rows.length?rows.map(([k,v,extra])=>`<div style="padding:8px 0"><div style="display:flex;justify-content:space-between;gap:10px"><span>${esc(k)}${extra?` <small style="color:var(--mut)">${extra}</small>`:''}</span><b>${(fmt||money)(v)}</b></div><div class="bar"><i style="width:${v/mx*100}%"></i></div></div>`).join(''):''}
+function range(p){const n=new Date();let a,b=iso(n);if(p=='dia')a=b;else if(p=='semana'){const x=new Date(n);x.setDate(n.getDate()-((n.getDay()+6)%7));a=iso(x);const y=new Date(x);y.setDate(x.getDate()+6);b=iso(y)}else if(p=='anio'){a=n.getFullYear()+'-01-01';b=n.getFullYear()+'-12-31'}else{a=iso(new Date(n.getFullYear(),n.getMonth(),1));b=iso(new Date(n.getFullYear(),n.getMonth()+1,0))}return[a,b]}
+function csv(name,rows){const s='﻿'+rows.map(r=>r.map(c=>{c=String(c??'');return /[;"\n]/.test(c)?'"'+c.replace(/"/g,'""')+'"':c}).join(';')).join('\n');const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv'}));a.download=name+'-'+today()+'.csv';a.click();toast('Archivo descargado ✓')}
+function showPrint(html,title,waCb){const p=$('#print');p.innerHTML=`<div class="ptools"><button id="pX">‹ Volver</button><button class="p" id="pP">Descargar PDF</button>${waCb?'<button class="w" id="pW">WhatsApp</button>':''}</div><div class="paper">${html}</div>`;p.classList.add('show');p.scrollTop=0;$('#pX').onclick=()=>p.classList.remove('show');$('#pP').onclick=()=>{const o=document.title;document.title=title;window.print();setTimeout(()=>document.title=o,1000)};if(waCb)$('#pW').onclick=waCb}
+function render(){const c=A.cfg;$('#bizName').innerHTML=esc(db[c.bizKey||'biz']||c.bizDef)+(A.demo?'<span class="demo-tag">DEMO</span>':'');const v=c.views[A.view];$('#title').textContent=v.title;
+ Object.keys(c.views).forEach(k=>$('#v-'+k).classList.toggle('hide',k!=A.view));$$('.nav button').forEach(b=>b.classList.toggle('on',b.dataset.v==A.view));
+ const fab=c.fab&&c.fab(A.view);$('#fab').classList.toggle('hide',!fab);if(fab){$('#fab').textContent=fab[0];$('#fab').classList.toggle('plus',fab[0]=='+');A.fabFn=fab[1]}
+ if(A.view=='ajustes')renderAjustes();else v.render($('#v-'+A.view))}
+function renderAjustes(){const c=A.cfg;$('#v-ajustes').innerHTML=`<h2>${esc(c.setTitle||'Tu negocio')}</h2><div class="card">${c.settings.map((s,i)=>`<label class="f" ${i==0?'style="margin-top:0"':''}>${esc(s.l)}</label>${s.t=='area'?`<textarea class="inp" data-set="${s.k}" rows="${s.rows||4}">${esc(db[s.k])}</textarea>`:`<input class="inp" data-set="${s.k}" type="${s.t||'text'}" ${s.t=='number'?'inputmode="decimal"':''} value="${esc(db[s.k])}">`}${s.h?`<p class="hint">${s.h}</p>`:''}`).join('')}<button class="btn" id="saveCfg">Guardar</button></div>
+ ${c.extraSettings?c.extraSettings():''}
+ <h2>Copia de seguridad</h2><div class="card"><p class="hint" style="margin:0 0 4px">Tus datos se guardan en este celular. Hacé una copia cada tanto y guardala en tu WhatsApp, Drive o mail: si cambiás de celu, la importás y listo.</p><p class="hint">${db.bk?'Última copia: '+new Date(db.bk).toLocaleDateString('es-AR'):'Todavía no hiciste ninguna copia.'}</p><button class="btn" id="exp">Descargar copia de seguridad</button><button class="btn sec" id="impBtn">Importar copia</button><input type="file" id="imp" accept=".json,application/json" class="hide"></div>
+ <h2>Instalar en el celular</h2><div class="card"><p class="hint" style="margin:0"><b>Android (Chrome):</b> menú ⋮ → “Agregar a la pantalla principal” o “Instalar app”.<br><b>iPhone (Safari):</b> botón compartir → “Agregar a inicio”.<br>Así la abrís como cualquier app, incluso sin internet.</p></div>
+ <button class="btn del" id="wipe">Borrar todos los datos</button>`;
+ $('#saveCfg').onclick=()=>{$$('[data-set]').forEach(el=>{const s=c.settings.find(x=>x.k==el.dataset.set);db[s.k]=s.t=='number'?num(el.value):el.value.trim()||c.def[s.k]});save();render();toast('Guardado ✓')};
+ $('#exp').onclick=()=>{db.bk=Date.now();save();const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db)],{type:'application/json'}));a.download=c.slug+'-copia-'+today()+'.json';a.click();renderAjustes();toast('Copia descargada ✓')};
+ $('#impBtn').onclick=()=>$('#imp').click();
+ $('#imp').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const x=JSON.parse(r.result);if(!c.valid(x))throw 0;if(!confirm('Esto reemplaza los datos actuales por los de la copia. ¿Seguimos?'))return;db=x;save();load();render();toast('Copia importada ✓')}catch(err){toast('Ese archivo no es una copia válida')}};r.readAsText(f);e.target.value=''};
+ $('#wipe').onclick=()=>{if(confirm('¿Borrar TODOS los datos? No se puede deshacer.')){db=clone(c.def);save();render();toast('Datos borrados')}};
+ c.afterAjustes&&c.afterAjustes()}
+function welcome(){return db.seen?'':`<div class="welcome"><h3>${A.cfg.welcome[0]}</h3><p>${A.cfg.welcome[1]}</p><button class="btn" data-act="gotit" style="background:#fff;color:var(--dark)">¡Listo, empezar!</button></div>`}
+function initApp(cfg){A.cfg=cfg;A.demo=location.hash=='#demo';A.key=cfg.key+(A.demo?'_demo':'');load();A.view=Object.keys(cfg.views)[0];Object.assign(A.st,cfg.state||{});
+ const vs=Object.entries(cfg.views);
+ document.body.insertAdjacentHTML('afterbegin',`<div class="top"><div class="biz" id="bizName"></div><h1 id="title"></h1></div><div class="wrap">${vs.map(([k])=>`<section id="v-${k}" class="hide"></section>`).join('')}</div>
+ <button class="fab" id="fab"></button><div class="nav">${vs.map(([k,v])=>`<button data-v="${k}"><b>${v.icon}</b>${v.label||v.title}</button>`).join('')}</div>
+ <div class="modal" id="modal"><div class="sheet" id="sheet"></div></div><div class="print" id="print"></div><div class="toast" id="toast"></div>`);
+ $('#modal').addEventListener('click',e=>{if(e.target.id=='modal')close()});
+ $('#fab').onclick=()=>A.fabFn&&A.fabFn();
+ document.addEventListener('click',e=>{const b=e.target.closest('[data-v],[data-seg],[data-act]');if(!b)return;const d=b.dataset;
+  if(d.v&&b.closest('.nav')){if(cfg.guard&&!cfg.guard(d.v))return;A.view=d.v;render();window.scrollTo(0,0)}
+  else if(d.seg){A.st[d.seg]=d.val;render()}
+  else if(d.act=='gotit'){db.seen=true;save();render()}
+  else if(d.act&&cfg.acts[d.act])cfg.acts[d.act](d.id,b,e)});
+ render();
+ if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}
+</script>
+<script>
+const DEF={biz:'Mi empresa',adminPin:'',jornada:8,emps:[],fich:[],seen:false,bk:0};
+const E=id=>db.emps.find(x=>x.id==id);const hhmm=ts=>new Date(ts).toLocaleTimeString('es-AR',{hour:'2-digit',minute:'2-digit'});const dOf=ts=>iso(new Date(ts));
+const abierta=id=>db.fich.find(f=>f.e==id&&!f.out);const mins=f=>((f.out||Date.now())-f.in)/6e4;
+let pin='',ok=false,tick;
+function guard(v){if(v=='fichar'||!db.adminPin||ok)return true;openSheet(`<h3>Clave de administrador</h3><p class="hint" style="margin-top:-6px">Para ver horas y empleados.</p><input class="inp big" id="gP" type="password" inputmode="numeric" maxlength="8" style="text-align:center;letter-spacing:8px"><button class="btn" id="gOk">Entrar</button>`);
+ setTimeout(()=>$('#gP').focus(),60);const go=()=>{if($('#gP').value==db.adminPin){ok=true;close();A.view=v;render()}else{toast('Clave incorrecta');$('#gP').value=''}};$('#gOk').onclick=go;$('#gP').onkeydown=e=>{if(e.key=='Enter')go()};return false}
+function fichar(){const e=db.emps.find(x=>x.activo&&x.pin==pin);pin='';if(!e){toast('PIN incorrecto');render();return}const ab=abierta(e.id);const now=Date.now();
+ if(ab){ab.out=now;save();showDone(e,'salida',mins(ab))}else{db.fich.push({id:uid(),e:e.id,in:now,out:null});save();showDone(e,'entrada')}}
+function showDone(e,t,m){$('#v-fichar').innerHTML=`<div class="done card"><div class="big">${t=='entrada'?'👋':'✅'}</div><b>${t=='entrada'?'¡Hola':'¡Chau'}, ${esc(e.n.split(' ')[0])}!</b><p class="hint">${t=='entrada'?'Entrada':'Salida'} registrada a las <b>${hhmm(Date.now())}</b>${m?`<br>Trabajaste ${hm(m)} en este turno`:''}</p></div>`;clearTimeout(tick);tick=setTimeout(render,3500)}
+function empForm(e){const isNew=!e;e=e?clone(e):{id:uid(),n:'',pin:'',puesto:'',vh:'',hs:'',activo:true};
+ openSheet(`<h3>${isNew?'Nuevo empleado':'Editar empleado'}</h3><label class="f">Nombre</label><input class="inp" id="eN" value="${esc(e.n)}"><div class="two"><div><label class="f">PIN para fichar</label><input class="inp" id="eP" inputmode="numeric" maxlength="4" value="${esc(e.pin)}" placeholder="4 números"></div><div><label class="f">Puesto</label><input class="inp" id="eQ" value="${esc(e.puesto)}"></div></div>
+ <div class="two"><div><label class="f">Valor hora</label><input class="inp" id="eV" inputmode="decimal" value="${e.vh}"></div><div><label class="f">Hs semanales pactadas</label><input class="inp" id="eH" inputmode="decimal" value="${e.hs}"></div></div><label class="f">Estado</label>${chipsSel('eA',[['1','Activo'],['0','De baja']],e.activo?'1':'0')}
+ <button class="btn" id="eOk">Guardar</button>${isNew?'':'<button class="btn del" id="eDel">Eliminar empleado</button>'}`);
+ if(isNew)$('#eP').value=String(1000+Math.floor(Math.random()*9000));
+ $('#eOk').onclick=()=>{const n=$('#eN').value.trim(),p=$('#eP').value.trim();if(!n){toast('Poné el nombre');return}if(!/^\d{4}$/.test(p)){toast('El PIN tiene que ser de 4 números');return}if(db.emps.some(x=>x.pin==p&&x.id!=e.id)){toast('Ese PIN ya lo usa otra persona');return}
+  Object.assign(e,{n,pin:p,puesto:$('#eQ').value.trim(),vh:num($('#eV').value),hs:num($('#eH').value),activo:chipVal('eA')!='0'});const i=db.emps.findIndex(x=>x.id==e.id);if(i<0)db.emps.push(e);else db.emps[i]=e;save();close();render();toast('Guardado ✓ · PIN '+p)};
+ if(!isNew)$('#eDel').onclick=()=>{if(!confirm('¿Eliminar a '+e.n+' y sus fichadas?'))return;db.emps=db.emps.filter(x=>x.id!=e.id);db.fich=db.fich.filter(f=>f.e!=e.id);save();close();render()}}
+function fichForm(f){const isNew=!f;f=f?clone(f):{id:uid(),e:(db.emps[0]||{}).id,in:new Date(today()+'T09:00').getTime(),out:new Date(today()+'T17:00').getTime()};const tl=ts=>{const d=new Date(ts);return iso(d)+'T'+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+ openSheet(`<h3>${isNew?'Cargar fichada a mano':'Corregir fichada'}</h3><label class="f">Empleado</label><select class="inp" id="fE">${db.emps.map(x=>`<option value="${x.id}" ${x.id==f.e?'selected':''}>${esc(x.n)}</option>`).join('')}</select>
+ <label class="f">Entrada</label><input class="inp" type="datetime-local" id="fI" value="${tl(f.in)}"><label class="f">Salida</label><input class="inp" type="datetime-local" id="fO" value="${f.out?tl(f.out):''}"><p class="hint">Dejá la salida vacía si todavía está trabajando.</p>
+ <button class="btn" id="fOk">Guardar</button>${isNew?'':'<button class="btn del" id="fDel">Eliminar fichada</button>'}`);
+ $('#fOk').onclick=()=>{const i=new Date($('#fI').value).getTime(),o=$('#fO').value?new Date($('#fO').value).getTime():null;if(!i||(o&&o<=i)){toast('Revisá los horarios');return}Object.assign(f,{e:$('#fE').value,in:i,out:o,man:true});const k=db.fich.findIndex(x=>x.id==f.id);if(k<0)db.fich.push(f);else db.fich[k]=f;save();close();render();toast('Fichada guardada ✓')};
+ if(!isNew)$('#fDel').onclick=()=>{db.fich=db.fich.filter(x=>x.id!=f.id);save();close();render()}}
+function report(a,b){return db.emps.map(e=>{const F=db.fich.filter(f=>f.e==e.id&&dOf(f.in)>=a&&dOf(f.in)<=b);const byD={};F.forEach(f=>byD[dOf(f.in)]=(byD[dOf(f.in)]||0)+mins(f));const tm=sum(Object.values(byD));const ex=sum(Object.values(byD),m=>Math.max(0,m-num(db.jornada)*60));
+ const tard=F.filter(f=>new Date(f.in).getHours()*60+new Date(f.in).getMinutes()>(e.hin?+e.hin:9999)).length;return{e,F,dias:Object.keys(byD).length,tm,ex,pago:tm/60*num(e.vh)}})}
+initApp({key:'miequipo_v1',slug:'mi-equipo',bizDef:'Mi empresa',def:DEF,valid:x=>x.emps&&x.fich,state:{rp:'semana',hd:today()},guard,
+ welcome:['¡Bienvenida/o a Mi Equipo! 👋','1. En 👥 Equipo cargá a cada empleado: se le asigna un PIN de 4 números.<br>2. Dejá este celu o tablet en la entrada: cada uno ficha con su PIN al llegar y al irse.<br>3. En 📊 Horas ves las horas, extras y cuánto pagar. Poné una clave de administrador en ⚙️ Ajustes.'],
+ fab:v=>v=='equipo'?['+',()=>empForm()]:v=='hoy'?['+',()=>fichForm()]:null,
+ acts:{k:(d)=>{if(pin.length<4)pin+=d;$$('.pin i').forEach((x,i)=>x.classList.toggle('on',i<pin.length));if(pin.length==4)setTimeout(fichar,150)},kb:()=>{pin=pin.slice(0,-1);$$('.pin i').forEach((x,i)=>x.classList.toggle('on',i<pin.length))},
+  emp:id=>empForm(E(id)),fich:id=>fichForm(db.fich.find(x=>x.id==id)),hp:()=>{A.st.hd=addDays(A.st.hd,-1);render()},hn:()=>{A.st.hd=addDays(A.st.hd,1);render()},lock:()=>{ok=false;A.view='fichar';render()},
+  csv:()=>{const[a,b]=range(A.st.rp);csv('horas',[['Empleado','Puesto','Días','Horas','Horas extra','Valor hora','A pagar'],...report(a,b).map(r=>[r.e.n,r.e.puesto,r.dias,(r.tm/60).toFixed(2).replace('.',','),(r.ex/60).toFixed(2).replace('.',','),r.e.vh,Math.round(r.pago)])])},
+  csvd:()=>{const[a,b]=range(A.st.rp);csv('fichadas',[['Empleado','Fecha','Entrada','Salida','Horas'],...db.fich.filter(f=>dOf(f.in)>=a&&dOf(f.in)<=b).sort((x,y)=>x.in-y.in).map(f=>[E(f.e)?.n,dd(dOf(f.in)),hhmm(f.in),f.out?hhmm(f.out):'',(mins(f)/60).toFixed(2).replace('.',',')])])}},
+ settings:[{k:'biz',l:'Nombre de la empresa'},{k:'adminPin',l:'Clave de administrador',t:'password',h:'Protege las horas, el equipo y los ajustes. El fichaje queda libre.'},{k:'jornada',l:'Jornada diaria (horas)',t:'number',h:'Lo que pase de esto por día cuenta como hora extra.'}],
+ views:{
+  fichar:{title:'Fichar',icon:'⏱️',render:el=>{clearTimeout(tick);const now=new Date();const den=db.emps.filter(e=>e.activo&&abierta(e.id));
+   el.innerHTML=welcome()+`<div class="clock"><b id="clk">${hhmm(now)}</b><span>${longDay(today())}</span></div><p class="hint" style="text-align:center">Ingresá tu PIN para marcar entrada o salida</p>
+   <div class="pin">${[0,1,2,3].map(i=>`<i class="${i<pin.length?'on':''}"></i>`).join('')}</div><div class="kpad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-act="k" data-id="${n}">${n}</button>`).join('')}<button data-act="kb">⌫</button><button data-act="k" data-id="0">0</button><button data-act="lock" title="Bloquear">🔒</button></div>
+   <h2>Trabajando ahora · ${den.length}</h2><div class="card">${den.length?den.map(e=>`<div class="row"><span style="color:var(--ink)"><i class="dot"></i>${esc(e.n)}</span><span>desde ${hhmm(abierta(e.id).in)}</span></div>`).join(''):'<p class="hint" style="margin:0">Nadie fichó entrada todavía.</p>'}</div>`;
+   tick=setTimeout(()=>{if(A.view=='fichar'&&!pin)render()},30000)}},
+  hoy:{title:'Fichadas',icon:'📋',label:'Fichadas',render:el=>{const d=A.st.hd;const F=db.fich.filter(f=>dOf(f.in)==d).sort((x,y)=>x.in-y.in);const act=db.emps.filter(e=>e.activo);const vin=new Set(F.map(f=>f.e));
+   el.innerHTML=`<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px"><button class="btn sec" style="width:44px;margin:0;padding:10px" data-act="hp">‹</button><b>${d==today()?'Hoy, ':''}${wDay(d)}</b><button class="btn sec" style="width:44px;margin:0;padding:10px" data-act="hn">›</button></div>
+   <div class="stats"><div class="stat"><small>Vinieron</small><b>${vin.size} de ${act.length}</b></div><div class="stat"><small>Horas del día</small><b>${hm(sum(F,mins))}</b></div></div>
+   <h2>Fichadas</h2><div class="card">${F.length?F.map(f=>`<div class="mv" data-act="fich" data-id="${f.id}" style="cursor:pointer"><div class="d"><b>${esc(E(f.e)?.n||'¿?')}</b><p>${hhmm(f.in)} → ${f.out?hhmm(f.out):'<b style="color:var(--ok)">trabajando</b>'}${f.man?' · cargada a mano':''}</p></div><div class="m">${hm(mins(f))}</div></div>`).join(''):'<p class="hint" style="margin:0">Sin fichadas este día.</p>'}</div>
+   ${act.filter(e=>!vin.has(e.id)).length?`<h2>No ficharon</h2><div class="card">${act.filter(e=>!vin.has(e.id)).map(e=>`<div class="row"><span style="color:var(--ink)">${esc(e.n)}</span><span>${esc(e.puesto)}</span></div>`).join('')}</div>`:''}`}},
+  horas:{title:'Horas y pagos',icon:'📊',label:'Horas',render:el=>{const[a,b]=range(A.st.rp);const R=report(a,b).filter(r=>r.e.activo||r.tm);
+   el.innerHTML=seg('rp',[['semana','Semana'],['mes','Mes']])+`<div class="stats"><div class="stat big"><small>A PAGAR ${A.st.rp=='semana'?'ESTA SEMANA':'ESTE MES'}</small><b>${money(sum(R,r=>r.pago))}</b><p>${hm(sum(R,r=>r.tm))} trabajadas · ${hm(sum(R,r=>r.ex))} extra</p></div></div><h2>Por empleado</h2>
+   ${R.length?R.map(r=>{const pac=num(r.e.hs)*(A.st.rp=='semana'?1:4.33);const pct=pac?r.tm/60/pac*100:0;return `<div class="card"><div class="t"><div class="i"><b>${esc(r.e.n)}</b><p>${r.dias} día${r.dias==1?'':'s'} · ${hm(r.tm)}${r.ex?` · <b style="color:var(--warn)">${hm(r.ex)} extra</b>`:''}</p>${pac?`<p>${Math.round(pct)}% de las ${Math.round(pac)} hs pactadas</p>`:''}</div><div class="amt">${money(r.pago)}<small>${money(r.e.vh)}/h</small></div></div>${pac?`<div class="bar"><i style="width:${Math.min(100,pct)}%"></i></div>`:''}</div>`}).join(''):'<div class="empty"><b>📊</b>Sin horas en este período.</div>'}
+   <button class="btn sec" data-act="csv">Descargar resumen (CSV)</button><button class="btn sec" data-act="csvd">Descargar detalle de fichadas (CSV)</button>`}},
+  equipo:{title:'Equipo',icon:'👥',render:el=>{el.innerHTML=db.emps.length?db.emps.slice().sort((a,b)=>b.activo-a.activo||a.n.localeCompare(b.n)).map(e=>`<div class="card" data-act="emp" data-id="${e.id}" style="cursor:pointer"><div class="t"><div class="i"><b>${esc(e.n)}</b><p>${esc(e.puesto||'Sin puesto')} · PIN ${esc(e.pin)}</p>${abierta(e.id)?'<span class="pill p-ok">Trabajando</span>':''}${e.activo?'':'<span class="pill p-mut">De baja</span>'}</div><div class="amt">${money(e.vh)}<small>por hora</small></div></div></div>`).join(''):'<div class="empty"><b>👥</b>Cargá a tu equipo con +. A cada uno se le asigna un PIN para fichar.</div>'}},
+  ajustes:{title:'Ajustes',icon:'⚙️'}},
+ seed:()=>{const d=clone(DEF);d.biz='Panadería Don Julio';d.seen=true;const L=[['Ana Gómez','Cajera',3800,40],['Bruno Silva','Panadero',4500,45],['Carla Núñez','Atención al público',3600,30],['Diego Ruiz','Repartidor',3400,25]];
+  d.emps=L.map(([n,p,v,h],i)=>({id:'e'+i,n,pin:String(1111*(i+1)),puesto:p,vh:v,hs:h,activo:true}));let k=0;const at=(day,hh,mm)=>{const x=parse(day);x.setHours(hh,mm,0,0);return x.getTime()};
+  for(let back=6;back>=0;back--){const day=addDays(today(),-back);if(parse(day).getDay()==0)continue;
+   [[0,8,0,16,5],[1,5,30,14,10],[2,9,0,15,0],[3,10,0,14,30]].forEach(([i,h1,m1,h2,m2])=>{if(i==3&&back%3==1)return;const j=(back*7+i*3)%9-4;
+    d.fich.push({id:'f'+(k++),e:'e'+i,in:at(day,h1,m1+j),out:back==0&&i<2?null:at(day,h2+(i==1&&back%2?1:0),m2+j)})})}
+  d.fich=d.fich.filter(f=>f.in<=Date.now()).map(f=>f.out&&f.out>Date.now()?{...f,out:null}:f);return d}});
+</script></body></html>
